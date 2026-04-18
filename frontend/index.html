@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Дом отдыха «Санрайз» — Архипо-Осиповка</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Дом отдыха «Санрайз» в Архипо-Осиповке, Краснодарский край. Фотогалерея, описание и контакты." />
+  <!-- API чата: локально — http://127.0.0.1:8000; продакшен — api-base на ai-waiter.ru/sunrise -->
+  <meta name="api-base" content="http://127.0.0.1:8000" />
+  <!-- Прод (ENV=production на API): тот же секрет, что SUNRISE_CHAT_BROWSER_TOKEN в .env бэкенда. Не коммитьте реальное значение. -->
+  <meta name="sunrise-chat-browser-token" content="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page: #ececf0;
+      --surface: #ffffff;
+      --ink: #0a0a0b;
+      --muted: rgba(10, 10, 11, 0.58);
+      --line: rgba(10, 10, 11, 0.08);
+      --accent: #2b6cee;
+      --accent-soft: rgba(43, 108, 238, 0.12);
+      --sun: #ff9f43;
+      --hero-shadow: 0 24px 80px rgba(15, 23, 42, 0.18);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --nav-h: 72px;
+      --max: 1180px;
+      --font: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 16px);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(16px, 4vw, 32px);
+      background: rgba(255, 255, 255, 0.78);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px) saturate(1.2);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand strong {
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px 4px;
+    }
+
+    .nav a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--ink) !important;
+      color: #fff !important;
+      margin-left: 4px;
+    }
+
+    .nav-cta:hover {
+      filter: brightness(1.08);
+      color: #fff !important;
+    }
+
+    .hero-wrap {
+      padding: clamp(12px, 2vw, 24px) clamp(16px, 4vw, 32px) 0;
+    }
+
+    .hero {
+      position: relative;
+      max-width: var(--max);
+      margin: 0 auto;
+      min-height: clamp(340px, 58vh, 620px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--hero-shadow);
+      background: #1a1d24;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(8, 10, 14, 0.92) 0%,
+        rgba(8, 10, 14, 0.35) 45%,
+        rgba(8, 10, 14, 0.2) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      min-height: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(24px, 5vw, 48px);
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .chip svg {
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: #fff;
+      text-shadow: 0 2px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      max-width: 42rem;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.03);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 48px) clamp(16px, 4vw, 32px) 100px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      max-width: 36ch;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: clamp(20px, 4vw, 32px);
+    }
+
+    @media (max-width: 720px) {
+      .facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fact {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .fact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent-soft), rgba(255, 159, 67, 0.15));
+    }
+
+    .fact h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .fact p {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .bento button {
+      position: relative;
+      padding: 0;
+      border: none;
+      cursor: zoom-in;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #dfe3ea;
+      aspect-ratio: 1;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bento button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    .bento button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .bento button img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bento .wide {
+      grid-column: span 6;
+      aspect-ratio: 16 / 10;
+    }
+
+    .bento .tall {
+      grid-column: span 3;
+      grid-row: span 2;
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .bento .cell {
+      grid-column: span 3;
+    }
+
+    @media (max-width: 900px) {
+      .bento .wide {
+        grid-column: span 12;
+      }
+      .bento .tall {
+        grid-column: span 6;
+        grid-row: span 1;
+        aspect-ratio: 4 / 3;
+      }
+      .bento .cell {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .bento .tall,
+      .bento .cell {
+        grid-column: span 12;
+        aspect-ratio: 16 / 11;
+      }
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prose {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 4vw, 32px);
+      border: 1px solid var(--line);
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lead {
+      font-size: 1.08rem !important;
+      font-weight: 600 !important;
+      color: var(--ink) !important;
+    }
+
+    .side-card {
+      background: linear-gradient(160deg, #1c2333 0%, #0f1218 100%);
+      color: #e8ecf4;
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 4vw, 30px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--hero-shadow);
+    }
+
+    .side-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .side-card address {
+      font-style: normal;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.6;
+      color: rgba(232, 236, 244, 0.82);
+    }
+
+    .side-card .mini {
+      font-size: 0.82rem;
+      color: rgba(232, 236, 244, 0.55);
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .link-row a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .link-row a:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px) 32px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Lightbox */
+    dialog.lightbox {
+      width: min(96vw, 1120px);
+      max-height: 92vh;
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-md);
+      background: #0c0e12;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(6, 8, 12, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox-inner {
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      display: block;
+      width: 100%;
+      max-height: 86vh;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox-close:hover {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    /* FAQ чат — в палитре сайта «Санрайз» */
+    .chat-launcher {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--accent) 0%, #1d4ed8 55%, var(--sun) 130%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 4px 0 rgba(255, 255, 255, 0.35) inset,
+        0 14px 36px rgba(43, 108, 238, 0.42);
+      cursor: pointer;
+      border: 2px solid #fff;
+      z-index: 200;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .chat-launcher:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 4px 0 rgba(255, 255, 255, 0.45) inset,
+        0 20px 44px rgba(43, 108, 238, 0.5);
+    }
+
+    .chat-launcher span {
+      font-size: 26px;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+
+    .chat-widget {
+      position: fixed;
+      bottom: 94px;
+      right: 22px;
+      width: 360px;
+      max-width: calc(100vw - 28px);
+      height: 480px;
+      max-height: calc(100vh - 110px);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--hero-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      z-index: 200;
+    }
+
+    .chat-header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, #fff 55%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chat-header-left {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--accent), #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(43, 108, 238, 0.35);
+    }
+
+    .chat-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      max-width: 230px;
+    }
+
+    .chat-close {
+      border: none;
+      background: rgba(10, 10, 11, 0.06);
+      color: var(--ink);
+      font-size: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1;
+      transition: background 0.12s ease;
+    }
+
+    .chat-close:hover {
+      background: rgba(10, 10, 11, 0.1);
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      background: var(--page);
+    }
+
+    .chat-message {
+      max-width: 82%;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .chat-message.user {
+      margin-left: auto;
+      background: linear-gradient(135deg, var(--accent) 0%, #2563eb 100%);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 14px rgba(43, 108, 238, 0.28);
+    }
+
+    .chat-message.bot {
+      margin-right: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .chat-footer {
+      padding: 12px 12px 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .chat-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      background: var(--page);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+      font-weight: 500;
+    }
+
+    .chat-input:focus {
+      border-color: rgba(43, 108, 238, 0.45);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .chat-input::placeholder {
+      color: var(--muted);
+    }
+
+    .chat-send {
+      border-radius: 999px;
+      border: none;
+      padding: 9px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: filter 0.12s ease, transform 0.12s ease;
+    }
+
+    .chat-send:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .chat-send:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .typing-indicator {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0.55;
+      animation: blink 1s infinite ease-in-out;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes blink {
+      0%, 80%, 100% {
+        opacity: 0.25;
+      }
+      40% {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="#top">
+      <strong>Санрайз</strong>
+      <span>дом отдыха</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#about">О месте</a>
+      <a href="#gallery">Фото</a>
+      <a href="#contacts">Контакты</a>
+      <a class="nav-cta" href="https://travel.yandex.ru/hotels/krasnodar-krai/baza-otdykha-sanraiz/" rel="noopener noreferrer">Забронировать</a>
+    </nav>
+  </header>
+
+  <div class="hero-wrap" id="top">
+    <section class="hero" aria-label="Главный экран">
+      <div class="hero-media">
+        <img
+          src="assets/gallery/photo-15.png"
+          alt="Дом отдыха «Санрайз» — территория и отдых"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="chips">
+          <span class="chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21s7-4.35 7-10a7 7 0 1 0-14 0c0 5.65 7 10 7 10Z" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="12" cy="11" r="2.2" fill="currentColor" />
+            </svg>
+            Архипо-Осиповка
+          </span>
+          <span class="chip">Краснодарский край</span>
+          <span class="chip">Черноморское побережье</span>
+        </div>
+        <h1>Дом отдыха «Санрайз»</h1>
+        <p class="hero-sub">
+          Уютная база среди зелени: домики, бассейн, детская площадка и тихие аллеи — всё рядом с морем в Архипо-Осиповке. Ниже — живые снимки с территории «Санрайз».
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#gallery">Смотреть фотогалерею</a>
+          <a class="btn btn-ghost" href="https://travel.yandex.ru/hotels/krasnodar-krai/baza-otdykha-sanraiz/" rel="noopener noreferrer">Открыть в Яндекс Путешествиях</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="facts" aria-label="Коротко о формате отдыха">
+      <article class="fact">
+        <div class="fact-icon" aria-hidden="true">🌿</div>
+        <h3>Территория</h3>
+        <p>Зелёный двор, места для отдыха на свежем воздухе и неспешная атмосфера базы.</p>
+      </article>
+      <article class="fact">
+        <div class="fact-icon" aria-hidden="true">🏖</div>
+        <h3>У моря</h3>
+        <p>Архипо-Осиповка — популярный курортный поселок на берегу Чёрного моря.</p>
+      </article>
+      <article class="fact">
+        <div class="fact-icon" aria-hidden="true">🏡</div>
+        <h3>Размещение</h3>
+        <p>Формат дома отдыха: удобно для семей и небольших компаний на несколько дней.</p>
+      </article>
+    </div>
+  </div>
+
+  <main>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <h2 id="gallery-title">Фотогалерея</h2>
+        <p>Нажмите на снимок, чтобы открыть крупный просмотр. Все фото — с территории базы отдыха «Санрайз».</p>
+      </div>
+      <div class="bento" id="bento-gallery"></div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title">О месте</h2>
+        <p>Краткое описание для гостей: что ожидать от отдыха на базе и куда смотреть за актуальными условиями.</p>
+      </div>
+      <div class="about-grid">
+        <div class="prose">
+          <p class="lead">
+            «Санрайз» в Архипо-Осиповке — это дом отдыха с привычным для побережья набором: размещение, общая территория и близость курортной инфраструктуры поселка.
+          </p>
+          <p>
+            Тарифы, наличие мест и способ связи с администрацией меняются по сезону, поэтому для бронирования удобнее пользоваться официальными сервисами — там же обычно актуальные фотографии и отзывы путешественников.
+          </p>
+        </div>
+        <aside class="side-card" id="contacts">
+          <h3>Контакты и бронирование</h3>
+          <img src="assets/sanrayz-logo.png" alt="База отдыха Санрайз" width="280" style="max-width:100%;height:auto;border-radius:12px;background:#fff;padding:10px" />
+          <address>
+            <strong style="color: #fff">Дом отдыха «Санрайз»</strong><br />
+            Краснодарский край<br />
+            п. Архипо-Осиповка<br /><br />
+            <a href="tel:+79181523303" style="color:#93c5fd;font-weight:800;text-decoration:none;font-size:1.1rem">8-918-152-33-03</a>
+          </address>
+          <p class="mini">Дополнительно можно посмотреть варианты размещения на агрегаторах.</p>
+          <div class="link-row">
+            <a href="https://travel.yandex.ru/hotels/krasnodar-krai/baza-otdykha-sanraiz/" rel="noopener noreferrer">Яндекс Путешествия</a>
+            <a href="https://101hotels.com/main/cities/arkhipo-osipovka/baza_otdiha_sanrayz.html" rel="noopener noreferrer">101hotels</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Фотографии размещены локально в папке <code>frontend/assets/gallery</code>. Также доступна
+    <a href="https://travel.yandex.ru/hotels/krasnodar-krai/baza-otdykha-sanraiz/" rel="noopener noreferrer">карточка на Яндекс Путешествиях</a>.
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фото">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть">×</button>
+      <img id="lightbox-img" alt="" />
+    </div>
+  </dialog>
+
+  <button class="chat-launcher" id="chat-launcher" type="button" aria-label="Открыть службу поддержки «Санрайз»">
+    <span>💬</span>
+  </button>
+
+  <div class="chat-widget" id="chat-widget" style="display:none;">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="avatar">AI</div>
+        <div>
+          <div class="chat-title">Служба поддержки «Санрайз»</div>
+        </div>
+      </div>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Закрыть чат">×</button>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-footer">
+      <input id="chat-input" class="chat-input" type="text" placeholder="Напишите вопрос..." autocomplete="off" />
+      <button id="chat-send" class="chat-send" type="button">➤</button>
+    </div>
+  </div>
+
+  <script>
+    const GALLERY_URLS = (function () {
+      const paths = [];
+      for (let i = 1; i <= 26; i++) {
+        paths.push("assets/gallery/photo-" + String(i).padStart(2, "0") + ".png");
+      }
+      // photo-01 — компактный файл; уводим в конец, чтобы широкая плитка сразу была с большим кадром
+      return paths.slice(1).concat(paths[0]);
+    })();
+
+    (function buildBento() {
+      const root = document.getElementById("bento-gallery");
+      function layoutClass(i) {
+        if (i % 10 === 0) return "wide";
+        if (i % 10 === 1) return "tall";
+        return "cell";
+      }
+      GALLERY_URLS.forEach((src, i) => {
+        const cls = layoutClass(i);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = cls;
+        btn.setAttribute("aria-label", "Открыть фото " + (i + 1));
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Фото дома отдыха «Санрайз», " + (i + 1);
+        img.loading = i < 4 ? "eager" : "lazy";
+        btn.appendChild(img);
+        btn.addEventListener("click", () => openLightbox(src, img.alt));
+        root.appendChild(btn);
+      });
+    })();
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightbox.showModal();
+    }
+
+    lightboxClose.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.open) lightbox.close();
+    });
+
+    const _apiMeta = document.querySelector('meta[name="api-base"]');
+    let API_BASE;
+    if (_apiMeta) {
+      const raw = (_apiMeta.getAttribute("content") || "").trim();
+      API_BASE = raw === "" ? "" : raw.replace(/\/$/, "");
+    } else {
+      API_BASE = "http://127.0.0.1:8000";
+    }
+    // Продакшен: на ai-iskra.ru meta часто остаётся для локалки — иначе fetch уходит на 127.0.0.1 у гостя, а не на API.
+    {
+      const h = window.location.hostname || "";
+      if (
+        (h === "ai-iskra.ru" || h === "www.ai-iskra.ru") &&
+        (API_BASE.includes("127.0.0.1") || API_BASE.includes("localhost"))
+      ) {
+        API_BASE = "https://ai-waiter.ru/sunrise";
+      }
+    }
+    const _chatTokMeta = document.querySelector('meta[name="sunrise-chat-browser-token"]');
+    const CHAT_BROWSER_TOKEN =
+      (_chatTokMeta && (_chatTokMeta.getAttribute("content") || "").trim()) || "";
+    const launcher = document.getElementById("chat-launcher");
+    const widget = document.getElementById("chat-widget");
+    const closeBtn = document.getElementById("chat-close");
+    const messagesEl = document.getElementById("chat-messages");
+    const inputEl = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("chat-send");
+    let isSending = false;
+
+    function appendMessage(text, from) {
+      const div = document.createElement("div");
+      div.className = "chat-message " + from;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function appendTyping() {
+      const div = document.createElement("div");
+      div.className = "chat-message bot";
+      div.id = "typing-indicator";
+      div.innerHTML = '<div class="typing-indicator"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function removeTyping() {
+      const el = document.getElementById("typing-indicator");
+      if (el) el.remove();
+    }
+
+    async function sendMessage() {
+      if (isSending) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+      appendMessage(text, "user");
+      inputEl.value = "";
+      isSending = true;
+      sendBtn.disabled = true;
+      appendTyping();
+      try {
+        const chatHeaders = { "Content-Type": "application/json" };
+        if (CHAT_BROWSER_TOKEN) {
+          chatHeaders["X-Sunrise-Chat-Browser-Token"] = CHAT_BROWSER_TOKEN;
+        }
+        const res = await fetch(API_BASE + "/chat", {
+          method: "POST",
+          headers: chatHeaders,
+          body: JSON.stringify({ message: text, top_k: 3 })
+        });
+        if (!res.ok) throw new Error("Server error");
+        const data = await res.json();
+        removeTyping();
+        appendMessage(data.answer, "bot");
+      } catch (err) {
+        console.error(err);
+        removeTyping();
+        appendMessage("Не удалось получить ответ. Попробуйте позже.", "bot");
+      } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+      }
+    }
+
+    launcher.addEventListener("click", () => {
+      widget.style.display = "flex";
+      launcher.style.display = "none";
+      if (!messagesEl.hasChildNodes()) {
+        appendMessage("Добрый день! Я Ваш помощник «Санрайз». Спросите о доме отдыха «Санрайз», услугах или отдыхе в Архипо-Осиповке.", "bot");
+      }
+      setTimeout(() => inputEl.focus(), 50);
+    });
+    closeBtn.addEventListener("click", () => {
+      widget.style.display = "none";
+      launcher.style.display = "flex";
+    });
+    sendBtn.addEventListener("click", sendMessage);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  </script>
+</body>
+</html>
